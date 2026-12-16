@@ -1,0 +1,12 @@
+# stats-service.yml - כתובת קבועה ל-stats. nginx.conf מחפש את השם stats
+apiVersion: v1
+kind: Service
+metadata:
+  name: stats
+  namespace: {{ .Release.Namespace }}
+spec:
+  selector:
+    app: stats
+  ports:
+    - port: 3000
+      targetPort: 3000
