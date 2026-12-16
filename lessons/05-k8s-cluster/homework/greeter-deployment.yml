@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: greeter
+spec:
+  # שני עותקים רצים תמיד
+  replicas: 2
+  selector:
+    matchLabels:
+      app: greeter
+  template:
+    metadata:
+      labels:
+        app: greeter
+    spec:
+      containers:
+        - name: greeter
+          image: greeter:v1
+          # משתמש ב-image שבמחשב ולא מוריד מהאינטרנט (רק ב-cluster מקומי)
+          imagePullPolicy: Never
+          env:
+            - name: GREETING
+              value: "Shalom"
+          ports:
+            - containerPort: 8000

@@ -1,0 +1,15 @@
+# שלב 1: בנייה (המטבח). יש בו Node וכל הכלים
+FROM node:24-alpine AS build
+WORKDIR /app
+# ארבעת הקבצים ש-build.js צריך
+COPY build.js index.html app.js style.css ./
+# מריץ את הבנייה. התוצאה נוצרת בתיקייה /app/dist
+RUN node build.js
+
+# שלב 2: הרצה (מגש ההגשה). image חדש ונקי, רק Nginx
+FROM nginx:1.30-alpine
+# מעתיק מהשלב הראשון רק את התוצאה המוכנה
+COPY --from=build /app/dist /usr/share/nginx/html/
+# הגדרות Nginx מהמחשב (בלי --from)
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80
